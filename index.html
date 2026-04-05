@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karshana Hotel & Bakery | Freshly Baked & Delicious Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FDFBF7;
+            --beige: #F5E6D3;
+            --gold: #D4AF37;
+            --chocolate: #3E2723;
+            --nav-bg: #F8F3E9;
+        }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--cream); color: var(--chocolate); scroll-behavior: smooth; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Brand Logo Styling */
+        .brand-container { line-height: 1; display: flex; flex-direction: column; }
+        .brand-main { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--chocolate); }
+        .brand-sub { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.4em; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
+
+        .btn-gold { 
+            background-color: var(--gold); 
+            color: white; 
+            padding: 0.75rem 1.5rem; 
+            border-radius: 9999px; 
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-gold:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 15px rgba(212,175,55,0.6); 
+        }
+
+        .btn-order {
+            background-color: var(--chocolate);
+            color: #F5E6D3;
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            border: 2px solid var(--chocolate);
+        }
+        .btn-order:hover {
+            background-color: transparent;
+            color: var(--chocolate);
+        }
+
+        .btn-outline { 
+            border: 2px solid var(--gold); 
+            color: var(--gold); 
+            padding: 0.75rem 2rem; 
+            border-radius: 9999px; 
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-outline:hover { 
+            background-color: var(--gold); 
+            color: white; 
+        }
+        
+        .hero-animation-container { position: relative; width: 100%; max-width: 300px; height: 200px; margin: auto; }
+        .bread-slice {
+            position: absolute;
+            background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=300&auto=format&fit=crop') center/cover;
+            width: 60px; height: 120px; border-radius: 10px;
+            box-shadow: 5px 10px 20px rgba(0,0,0,0.2);
+            animation: slice-motion 4s infinite ease-in-out;
+        }
+        @keyframes slice-motion {
+            0%, 100% { transform: translateX(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateX(40px) translateY(-10px) rotate(5deg); opacity: 0.9; }
+        }
+
+        .nav-sticky { background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(62, 39, 35, 0.1); transition: all 0.3s ease; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; z-index: 100; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 py-4 px-4 md:px-12 flex justify-between items-center nav-sticky shadow-sm">
+        <div class="brand-container">
+            <span class="brand-main">KARSHANA</span>
+            <span class="brand-sub">Hotel & Bakery</span>
+        </div>
+        
+        <div class="hidden lg:flex space-x-8 font-medium">
+            <a href="#home" class="hover:text-[#D4AF37] transition">Home</a>
+            <a href="#bakery" class="hover:text-[#D4AF37] transition">Bakery</a>
+            <a href="#menu" class="hover:text-[#D4AF37] transition">Menu</a>
+            <a href="#about" class="hover:text-[#D4AF37] transition">About</a>
+            <a href="#contact" class="hover:text-[#D4AF37] transition">Contact</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <a href="https://wa.me/94777156309" class="btn-order text-xs md:text-sm uppercase">Order Now</a>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-15" alt="Restaurant Background">
+        </div>
+        
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center z-10">
+            <div data-aos="fade-right"></br>
+                <h1 class="text-4xl md:text-7xl mb-6 leading-tight">Freshly Baked Delights & <span class="text-[#D4AF37]">Exquisite Dining</span></h1>
+                <p class="text-lg mb-8 text-gray-700">Experience the perfect blend of artisanal bakery treats and premium Sri Lankan hospitality at Karshana Hotel & Bakery.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#menu" class="btn-gold">View Menu</a>
+                    <a href="#contact" class="btn-outline">Find Us</a>
+                </div>
+            </div>
+            
+            <div class="flex justify-center items-center" data-aos="zoom-in">
+                <div class="hero-animation-container">
+                    <div class="bread-slice" style="left: 0px; animation-delay: 0s;"></div>
+                    <div class="bread-slice" style="left: 50px; animation-delay: 0.2s;"></div>
+                    <div class="bread-slice" style="left: 100px; animation-delay: 0.4s;"></div>
+                    <div class="bread-slice" style="left: 150px; animation-delay: 0.6s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bakery" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl mb-4" data-aos="fade-up">Our Signature Bakery</h2>
+            <p class="mb-12 text-gray-500 italic" data-aos="fade-up">Handcrafted daily with love and the finest ingredients</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <div class="group bg-[#FDFBF7] p-4 rounded-xl shadow-md overflow-hidden" data-aos="fade-up">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl mb-2">Classic Pastries</h3>
+                    <p class="text-gray-600 text-sm mb-4">Buttery, flaky, and golden-brown textures.</p>
+                    <p class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">Fresh Daily</p>
+                </div>
+                <div class="group bg-[#FDFBF7] p-4 rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl mb-2">Artisan Loaves</h3>
+                    <p class="text-gray-600 text-sm mb-4">Tradional baking techniques for the perfect crust.</p>
+                    <p class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">LKR 450.00</p>
+                </div>
+                <div class="group bg-[#FDFBF7] p-4 rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl mb-2">Specialty Cookies</h3>
+                    <p class="text-gray-600 text-sm mb-4">The ultimate sweet treat for your coffee break.</p>
+                    <p class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">Premium Choice</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-20 bg-[#F5E6D3]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl text-center mb-12" data-aos="fade-up">The Dining Experience</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up">
+                   <img src="https://images.unsplash.com/photo-1539056276907-dc946d5098c9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8ZmFtaWx5JTIwZGlubmVyfGVufDB8fDB8fHww" class="w-full h-56 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl mb-2">Family Dining</h3>
+                        <p class="text-gray-600 mb-4">Spacious seating perfect for gatherings and celebrations.</p>
+                        <a href="https://wa.me/94777156309" class="btn-outline inline-block w-full py-2">Reserve Table</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" class="w-full h-56 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl mb-2">Private Cabin</h3>
+                        <p class="text-gray-600 mb-4">Quiet and cozy spaces for business or private meals.</p>
+                        <a href="https://wa.me/94777156309" class="btn-outline inline-block w-full py-2">Book Space</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=800&auto=format&fit=crop" class="w-full h-56 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl mb-2">Outdoor Ambience</h3>
+                        <p class="text-gray-600 mb-4">Enjoy your meal with the fresh breeze of Kiran.</p>
+                        <a href="https://wa.me/94777156309" class="btn-outline inline-block w-full py-2">Check Availability</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-[#FDFBF7]">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl mb-6">Find Your Table</h2>
+                <div class="space-y-4 mb-8">
+                    <p class="flex items-center"><span class="mr-3">📍</span> <strong>Address:</strong> Main Street, Kiran, Sri Lanka</p>
+                    <p class="flex items-center"><span class="mr-3">📞</span> <strong>Phone:</strong> +94 777156309</p>
+                    <p class="flex items-center"><span class="mr-3">⏰</span> <strong>Hours:</strong> 6:00 AM - 10:00 PM</p>
+                </div>
+                <div class="rounded-xl overflow-hidden h-64 shadow-inner bg-gray-200">
+                    <iframe class="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15814.156828555948!2d81.5422!3d7.7322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwNDMnNTUuOSJOIDgxwrAzMiczMS45IkU!5e0!3m2!1sen!2slk!4v1649000000000!5m2!1sen!2slk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-beige" data-aos="fade-left">
+                <h3 class="text-2xl mb-6">Send an Inquiry</h3>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full p-4 bg-[#FDFBF7] border-none rounded-lg focus:ring-2 focus:ring-[#D4AF37] outline-none">
+                    <input type="tel" placeholder="Phone Number" class="w-full p-4 bg-[#FDFBF7] border-none rounded-lg focus:ring-2 focus:ring-[#D4AF37] outline-none">
+                    <textarea placeholder="Tell us what you'd like to order or reserve..." rows="4" class="w-full p-4 bg-[#FDFBF7] border-none rounded-lg focus:ring-2 focus:ring-[#D4AF37] outline-none"></textarea>
+                    <button type="submit" class="btn-gold w-full uppercase font-bold tracking-widest py-4">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#3E2723] text-white py-12 px-6">
+        <div class="container mx-auto grid md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <div class="brand-container mb-4">
+                    <span class="brand-main" style="color:white">KARSHANA</span>
+                    <span class="brand-sub">Hotel & Bakery</span>
+                </div>
+                <p class="text-sm opacity-70">The premier destination for food lovers in Kiran. Experience taste, tradition, and comfort in every bite.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Quick Links</h4>
+                <div class="flex flex-col space-y-2 text-sm opacity-70">
+                    <a href="#bakery" class="hover:text-white transition">Bakery Shop</a>
+                    <a href="#menu" class="hover:text-white transition">Dining Menu</a>
+                    <a href="#contact" class="hover:text-white transition">Location</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Connect</h4>
+                <div class="flex justify-center md:justify-start space-x-6 text-2xl">
+                    <a href="#" class="hover:text-[#D4AF37] transition-colors"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="hover:text-[#D4AF37] transition-colors"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 mt-12 pt-8 text-center text-xs opacity-50">
+            © 2026 Karshana Hotel & Bakery. All Rights Reserved.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/94777156309" target="_blank" class="whatsapp-float">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-14 h-14 md:w-16 md:h-16" alt="WhatsApp">
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, disable: 'mobile' });
+        
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.paddingTop = '0.5rem';
+                nav.style.paddingBottom = '0.5rem';
+                nav.classList.add('shadow-md');
+            } else {
+                nav.style.paddingTop = '1rem';
+                nav.style.paddingBottom = '1rem';
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
