@@ -19,7 +19,6 @@
         body { font-family: 'Poppins', sans-serif; background-color: var(--cream); color: var(--chocolate); scroll-behavior: smooth; overflow-x: hidden; }
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
 
-        /* Brand Logo Styling */
         .brand-container { line-height: 1; display: flex; flex-direction: column; }
         .brand-main { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--chocolate); }
         .brand-sub { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.4em; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
@@ -79,9 +78,63 @@
         }
 
         .nav-sticky { background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(62, 39, 35, 0.1); transition: all 0.3s ease; }
-        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; z-index: 100; transition: transform 0.3s; }
-        .whatsapp-float:hover { transform: scale(1.1); }
         
+        /* WhatsApp Floating Button - Enhanced Jumping Animation */
+        .whatsapp-float { 
+            position: fixed; 
+            bottom: 25px; 
+            right: 25px; 
+            z-index: 100; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: whatsapp-jump 3s infinite ease-in-out;
+        }
+        
+        .whatsapp-float:hover { 
+            transform: scale(1.1) !important;
+            background-color: #128C7E;
+            animation-play-state: paused;
+        }
+
+        .whatsapp-float .tooltip {
+            position: absolute;
+            right: 75px;
+            background-color: white;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            right: 70px;
+        }
+
+        /* JUMPING ANIMATION KEYFRAMES */
+        @keyframes whatsapp-jump {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4); }
+            60% { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); }
+        }
+        
+        #productModal { display: none; }
+        #productModal.active { display: flex; }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--cream); }
         ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
@@ -104,7 +157,7 @@
         </div>
 
         <div class="flex items-center space-x-4">
-            <a href="https://wa.me/94777156309" class="btn-order text-xs md:text-sm uppercase">Order Now</a>
+            <a href="https://wa.me/918300808296" class="btn-order text-xs md:text-sm uppercase">Order Now</a>
         </div>
     </nav>
 
@@ -116,7 +169,7 @@
         <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center z-10">
             <div data-aos="fade-right"></br>
                 <h1 class="text-4xl md:text-7xl mb-6 leading-tight">Freshly Baked Delights & <span class="text-[#D4AF37]">Exquisite Dining</span></h1>
-                <p class="text-lg mb-8 text-gray-700">Experience the perfect blend of artisanal bakery treats and premium Sri Lankan hospitality at Karshana Hotel & Bakery.</p>
+                <p class="text-lg mb-8 text-gray-700">Experience the perfect blend of artisanal bakery treats and premium hospitality in the heart of Coimbatore.</p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#menu" class="btn-gold">View Menu</a>
                     <a href="#contact" class="btn-outline">Find Us</a>
@@ -133,6 +186,74 @@
             </div>
         </div>
     </section>
+
+    <!-- NEW 5 PRODUCT SECTION -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between mb-8" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl">New <span class="text-[#D4AF37]">Arrivals</span></h2>
+                <div class="h-1 flex-grow mx-6 bg-beige hidden md:block"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6">
+                <div class="group bg-[#FDFBF7] p-3 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=400&auto=format&fit=crop&q=60" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold text-sm">Chocolate Cupcake</h4>
+                    <p class="text-[#D4AF37] text-xs font-semibold mb-2">₹180.00</p>
+                    <button onclick="openModal('Chocolate Cupcake', '₹180.00', 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=400')" class="w-full py-2 bg-chocolate text-beige text-[10px] uppercase font-bold rounded-lg hover:bg-opacity-90 transition">Order Now</button>
+                </div>
+                <div class="group bg-[#FDFBF7] p-3 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <img src="https://images.unsplash.com/photo-1582298538104-fe2e74c27f59?w=400&auto=format&fit=crop&q=60" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold text-sm">Cream Bun</h4>
+                    <p class="text-[#D4AF37] text-xs font-semibold mb-2">₹120.00</p>
+                    <button onclick="openModal('Cream Bun', '₹120.00', 'https://images.unsplash.com/photo-1582298538104-fe2e74c27f59?w=400')" class="w-full py-2 bg-chocolate text-beige text-[10px] uppercase font-bold rounded-lg hover:bg-opacity-90 transition">Order Now</button>
+                </div>
+                <div class="group bg-[#FDFBF7] p-3 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=400&auto=format&fit=crop&q=60" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold text-sm">Fruit Tart</h4>
+                    <p class="text-[#D4AF37] text-xs font-semibold mb-2">₹250.00</p>
+                    <button onclick="openModal('Fruit Tart', '₹250.00', 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=400')" class="w-full py-2 bg-chocolate text-beige text-[10px] uppercase font-bold rounded-lg hover:bg-opacity-90 transition">Order Now</button>
+                </div>
+                <div class="group bg-[#FDFBF7] p-3 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <img src="https://images.unsplash.com/photo-1579306194872-64d3b7bac4c2?w=400&auto=format&fit=crop&q=60" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold text-sm">Milk Bread</h4>
+                    <p class="text-[#D4AF37] text-xs font-semibold mb-2">₹380.00</p>
+                    <button onclick="openModal('Milk Bread', '₹380.00', 'https://images.unsplash.com/photo-1579306194872-64d3b7bac4c2?w=400')" class="w-full py-2 bg-chocolate text-beige text-[10px] uppercase font-bold rounded-lg hover:bg-opacity-90 transition">Order Now</button>
+                </div>
+                <div class="group bg-[#FDFBF7] p-3 rounded-xl shadow-sm col-span-2 md:col-span-1" data-aos="fade-up" data-aos-delay="500">
+                    <div class="relative overflow-hidden rounded-lg aspect-[2/1] md:aspect-square mb-3">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&auto=format&fit=crop&q=60" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold text-sm">Savory Pastry</h4>
+                    <p class="text-[#D4AF37] text-xs font-semibold mb-2">₹150.00</p>
+                    <button onclick="openModal('Savory Pastry', '₹150.00', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400')" class="w-full py-2 bg-chocolate text-beige text-[10px] uppercase font-bold rounded-lg hover:bg-opacity-90 transition">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="productModal" class="fixed inset-0 z-[60] bg-black/60 items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl relative" data-aos="zoom-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-chocolate text-xl"><i class="fas fa-times"></i></button>
+            <img id="modalImg" src="" class="w-full h-56 object-cover">
+            <div class="p-8 text-center">
+                <h3 id="modalTitle" class="text-2xl mb-2"></h3>
+                <p id="modalPrice" class="text-[#D4AF37] font-bold text-xl mb-6"></p>
+                <a id="modalWA" href="" target="_blank" class="btn-gold w-full flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp"></i> Confirm Order
+                </a>
+            </div>
+        </div>
+    </div>
 
     <section id="bakery" class="py-20 bg-white">
         <div class="container mx-auto px-6 text-center">
@@ -153,7 +274,7 @@
                     </div>
                     <h3 class="text-xl mb-2">Artisan Loaves</h3>
                     <p class="text-gray-600 text-sm mb-4">Tradional baking techniques for the perfect crust.</p>
-                    <p class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">LKR 450.00</p>
+                    <p class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">₹450.00</p>
                 </div>
                 <div class="group bg-[#FDFBF7] p-4 rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
                     <div class="overflow-hidden rounded-lg mb-4">
@@ -176,7 +297,7 @@
                     <div class="p-6 text-center">
                         <h3 class="text-2xl mb-2">Family Dining</h3>
                         <p class="text-gray-600 mb-4">Spacious seating perfect for gatherings and celebrations.</p>
-                        <a href="https://wa.me/94777156309" class="btn-outline inline-block w-full py-2">Reserve Table</a>
+                        <a href="https://wa.me/918300808296" class="btn-outline inline-block w-full py-2">Reserve Table</a>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
@@ -184,15 +305,15 @@
                     <div class="p-6 text-center">
                         <h3 class="text-2xl mb-2">Private Cabin</h3>
                         <p class="text-gray-600 mb-4">Quiet and cozy spaces for business or private meals.</p>
-                        <a href="https://wa.me/94777156309" class="btn-outline inline-block w-full py-2">Book Space</a>
+                        <a href="https://wa.me/918300808296" class="btn-outline inline-block w-full py-2">Book Space</a>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
                     <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=800&auto=format&fit=crop" class="w-full h-56 object-cover">
                     <div class="p-6 text-center">
                         <h3 class="text-2xl mb-2">Outdoor Ambience</h3>
-                        <p class="text-gray-600 mb-4">Enjoy your meal with the fresh breeze of Kiran.</p>
-                        <a href="https://wa.me/94777156309" class="btn-outline inline-block w-full py-2">Check Availability</a>
+                        <p class="text-gray-600 mb-4">Enjoy your meal with the fresh breeze of Coimbatore.</p>
+                        <a href="https://wa.me/918300808296" class="btn-outline inline-block w-full py-2">Check Availability</a>
                     </div>
                 </div>
             </div>
@@ -203,13 +324,31 @@
         <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12">
             <div data-aos="fade-right">
                 <h2 class="text-4xl mb-6">Find Your Table</h2>
-                <div class="space-y-4 mb-8">
-                    <p class="flex items-center"><span class="mr-3">📍</span> <strong>Address:</strong> Main Street, Kiran, Sri Lanka</p>
-                    <p class="flex items-center"><span class="mr-3">📞</span> <strong>Phone:</strong> +94 777156309</p>
-                    <p class="flex items-center"><span class="mr-3">⏰</span> <strong>Hours:</strong> 6:00 AM - 10:00 PM</p>
+                <div class="space-y-6 mb-8">
+                    <div class="flex items-start gap-4">
+                        <span class="text-xl mt-1">📍</span>
+                        <div>
+                            <strong class="block">Address</strong>
+                            <span class="text-gray-600">Avinashi Road, Coimbatore, Tamil Nadu, India</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <span class="text-xl mt-1">📞</span>
+                        <div>
+                            <strong class="block">Phone</strong>
+                            <span class="text-gray-600">+91 8300808296</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <span class="text-xl mt-1">⏰</span>
+                        <div>
+                            <strong class="block">Hours</strong>
+                            <span class="text-gray-600">6:00 AM - 10:00 PM</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="rounded-xl overflow-hidden h-64 shadow-inner bg-gray-200">
-                    <iframe class="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15814.156828555948!2d81.5422!3d7.7322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwNDMnNTUuOSJOIDgxwrAzMiczMS45IkU!5e0!3m2!1sen!2slk!4v1649000000000!5m2!1sen!2slk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    <iframe class="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125322.441531335!2d76.8848325!3d11.0123534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1715000000000!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="bg-white p-8 rounded-2xl shadow-xl border border-beige" data-aos="fade-left">
@@ -231,7 +370,7 @@
                     <span class="brand-main" style="color:white">KARSHANA</span>
                     <span class="brand-sub">Hotel & Bakery</span>
                 </div>
-                <p class="text-sm opacity-70">The premier destination for food lovers in Kiran. Experience taste, tradition, and comfort in every bite.</p>
+                <p class="text-sm opacity-70">The premier destination for food lovers in Coimbatore. Experience taste, tradition, and comfort in every bite.</p>
             </div>
             <div>
                 <h4 class="font-bold mb-4">Quick Links</h4>
@@ -254,8 +393,12 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/94777156309" target="_blank" class="whatsapp-float">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-14 h-14 md:w-16 md:h-16" alt="WhatsApp">
+    <!-- WhatsApp Floating Button with Jumping Animation -->
+    <a href="https://wa.me/918300808296" target="_blank" class="whatsapp-float" aria-label="Chat with us on WhatsApp">
+        <span class="tooltip">Chat with us</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="white" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.06 3.973L0 16l4.204-1.102a7.932 7.932 0 0 0 3.79.959h.004c4.368 0 7.926-3.558 7.93-7.93a7.855 7.855 0 0 0-2.327-5.595zM7.994 14.52a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
     </a>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
@@ -274,6 +417,32 @@
                 nav.classList.remove('shadow-md');
             }
         });
+
+        function openModal(title, price, img) {
+            const modal = document.getElementById('productModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalImg').src = img;
+            
+            const message = encodeURIComponent(`Hi Karshana! I'd like to order: ${title} (${price})`);
+            document.getElementById('modalWA').href = `https://wa.me/918300808296?text=${message}`;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
     </script>
 </body>
 </html>
